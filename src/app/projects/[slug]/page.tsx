@@ -48,7 +48,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="pt-20">
         <ProjectHero project={project} />
         <ProjectOverview project={project} />
         <SystemArchitecture project={project} />

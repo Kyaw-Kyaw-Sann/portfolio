@@ -16,7 +16,7 @@ export function BrandMark({ className = "size-11" }: BrandMarkProps) {
         fill
         sizes="48px"
         unoptimized
-        className="brand-logo brand-logo--light object-cover"
+        className="brand-logo brand-logo--light object-contain"
       />
       <Image
         src="/logo-dark.svg"
@@ -24,7 +24,7 @@ export function BrandMark({ className = "size-11" }: BrandMarkProps) {
         fill
         sizes="48px"
         unoptimized
-        className="brand-logo brand-logo--dark object-cover"
+        className="brand-logo brand-logo--dark object-contain"
       />
     </span>
   );

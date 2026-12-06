@@ -9,10 +9,10 @@ export const site: SiteContent = {
     expectedGraduation: "2027",
   },
   hero: {
-    headline: "I build practical systems.",
+    headline: "Practical web applications.",
     highlight: "From interface to backend.",
     description:
-      "I am currently strengthening my professional full-stack experience with Next.js, React, Express, and MySQL while continuing to build on Spring Boot, PostgreSQL, and React Native.",
+      "I’m Kyaw Kyaw Hsan, currently interning at Estrella Star Technology Solution. I build with React, Next.js, Express, and MySQL.",
   },
   about: [
     "I am a final-year Computer Science student at the University of Computer Studies, Pyay.",

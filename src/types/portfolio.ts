@@ -92,7 +92,7 @@ export type ProjectCaseStudy = {
 };
 
 export type Project = {
-  status: "completed";
+  status: "completed" | "testing";
   statusLabel: string;
   slug: string;
   name: string;
@@ -102,6 +102,7 @@ export type Project = {
   highlights: string[];
   screenshots: Screenshot[];
   githubUrl: string | null;
+  githubLinks?: { label: string; href: string }[];
   liveUrl: string | null;
   caseStudyUrl: string;
   caseStudy: ProjectCaseStudy;

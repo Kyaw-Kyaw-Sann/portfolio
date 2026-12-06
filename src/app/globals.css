@@ -89,18 +89,23 @@ html[data-theme="light"] .brand-logo--dark { opacity: 0; }
 .nav-link:hover::after, .nav-link:focus-visible::after { scale: 1 1; transform-origin: left; }
 .editorial-link { display: inline-flex; align-items: center; gap: .75rem; min-height: 44px; border-bottom: 1px solid var(--border); padding-block: .6rem; transition: color var(--motion-fast) ease, border-color var(--motion-fast) ease; }
 .editorial-link:hover { color: var(--signal-soft); border-color: var(--signal); }
-.editorial-hero { overflow: hidden; padding-block: clamp(2.75rem, 6vw, 5rem); }
-.editorial-hero-grid { display: grid; align-items: center; gap: clamp(2.5rem, 5vw, 5rem); }
-.editorial-hero-title { max-width: 13ch; margin: 0; font-size: clamp(2.6rem, 5.5vw, 4.75rem); font-weight: 600; letter-spacing: -.06em; line-height: 1.02; }
+.editorial-hero { overflow: hidden; padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.editorial-hero-grid { display: grid; align-items: center; gap: 2rem; }
+.editorial-hero-title { margin: 0; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.15; text-wrap: balance; }
 .editorial-hero-title span { display: block; color: var(--muted); }
 .hero-copy { animation: hero-copy-in 700ms var(--ease-out) both; }
 .hero-portrait { animation: hero-portrait-in 800ms 100ms var(--ease-out) both; }
+.hero-portrait.portrait-shell { width: 11rem; margin: 0; }
 .portrait-shell { position: relative; width: min(70vw, 19rem); margin-inline: auto; }
 @keyframes hero-copy-in { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: none; } }
 @keyframes hero-portrait-in { from { opacity: 0; translate: 18px 0; } to { opacity: 1; translate: none; } }
 @media (min-width: 48rem) {
-  .editorial-hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(15rem, .8fr); }
+  .editorial-hero-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(2rem, 4vw, 3.5rem); }
+  .hero-portrait.portrait-shell { width: min(100%, 17.5rem); justify-self: center; }
   .portrait-shell { justify-self: end; }
+}
+@media (min-width: 40rem) and (max-width: 47.999rem) {
+  .hero-portrait.portrait-shell { width: 15rem; }
 }
 .mobile-drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(88vw, 26rem); height: 100dvh; max-height: 100dvh; max-width: 100%; padding: 0; border: 0; border-left: 1px solid var(--border-strong); background: var(--background); color: var(--foreground); }
 .mobile-drawer::backdrop { background: rgb(0 0 0 / .6); backdrop-filter: blur(4px); }
@@ -369,4 +374,93 @@ button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* ─── Floating Pill Navbar ─────────────────────────────────────────────────── */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  background: color-mix(in srgb, var(--background) 94%, transparent);
+  backdrop-filter: blur(16px);
+  transition: border-color var(--motion-base) ease;
+}
+
+.site-header-inner {
+  display: flex;
+  height: 5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-header--scrolled {
+  border-color: var(--border);
+}
+
+/* ─── Big Typography Footer ────────────────────────────────────────────────── */
+
+.big-footer {
+  overflow: hidden;
+  padding-block: clamp(3rem, 8vw, 6rem) 2rem;
+  background: var(--ink);
+}
+
+.big-footer-name {
+  margin: 0 0 2.5rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--muted);
+  user-select: none;
+  pointer-events: none;
+}
+
+.header-logo {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  padding: 0.2rem;
+  flex-shrink: 0;
+  transition: opacity var(--motion-fast) ease, background var(--motion-fast) ease;
+}
+
+.header-logo:hover {
+  background: color-mix(in srgb, var(--surface-raised) 80%, transparent);
+}
+
+.big-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.big-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--motion-fast) ease;
+}
+
+.big-footer-link:hover {
+  color: var(--foreground);
+}
+
+.big-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
 }

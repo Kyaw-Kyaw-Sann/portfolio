@@ -7,8 +7,9 @@ import { buttonClassName } from "@/components/ui/button";
 import { ProjectImage } from "@/components/ui/project-image";
 import { projects } from "@/data/projects";
 import type { Project } from "@/types/portfolio";
+import { ProjectRepositoryLinks } from "@/components/projects/project-repository-links";
 
-const projectOrder = ["notiva", "quickseat", "readora"];
+const projectOrder = ["notiva", "selo", "quickseat", "readora"];
 const orderedProjects = projectOrder.flatMap((slug) => {
   const project = projects.find((item) => item.slug === slug);
   return project ? [project] : [];
@@ -108,16 +109,7 @@ function ProjectPreview({ project, index }: { project: Project; index: number })
             >
               Screenshots
             </Link>
-            {project.githubUrl ? (
-              <a
-                href={project.githubUrl}
-                className="editorial-link pointer-events-auto text-sm"
-                target="_blank"
-                rel="noreferrer"
-              >
-                GitHub
-              </a>
-            ) : null}
+            <ProjectRepositoryLinks project={project} className="editorial-link pointer-events-auto text-sm" />
             {project.liveUrl ? (
               <a
                 href={project.liveUrl}
@@ -147,7 +139,7 @@ export function FeaturedProjects() {
             Products built from end to end.
           </h2>
           <p className="max-w-md text-sm leading-6 text-muted md:justify-self-end">
-            Three completed applications demonstrating product thinking, backend architecture, and practical interface work.
+            Selected full-stack projects demonstrating product thinking, backend architecture, and practical interface work.
           </p>
         </div>
 

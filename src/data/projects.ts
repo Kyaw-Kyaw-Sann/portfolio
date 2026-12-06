@@ -2,6 +2,107 @@ import type { Project } from "@/types/portfolio";
 
 export const projects: Project[] = [
   {
+    slug: "selo",
+    status: "completed",
+    statusLabel: "Completed",
+    name: "Selo",
+    tagline: "Retail POS & Inventory Management",
+    description:
+      "A single-store retail POS connecting purchasing, inventory, checkout, loyalty, and returns through a React frontend and Express/MySQL backend.",
+    stack: ["React", "TypeScript", "Express", "MySQL"],
+    highlights: [
+      "Multi-unit products with purchase receiving and stock movement history.",
+      "Server-priced Cash and manually confirmed QR checkout with customer loyalty.",
+      "Partial returns with refunds, points adjustments, and selective restocking.",
+    ],
+    screenshots: [
+      {
+        src: "/images/projects/selo/ss1.png",
+        alt: "Selo POS checkout with product search, sale cart, MMK totals, and Cash or QR payment selection",
+        caption: "POS checkout brings product search, cart quantities, customer selection, and payment entry into one workflow.",
+      },
+      {
+        src: "/images/projects/selo/ss2.png",
+        alt: "Selo owner dashboard with sales totals, refunds, recent sales, and stock alerts",
+        caption: "The owner dashboard connects daily sales and refunds with recent transactions and stock needing attention.",
+      },
+      {
+        src: "/images/projects/selo/ss3.png",
+        alt: "Selo product details showing bottle and carton units, base quantities, and selling prices",
+        caption: "Product-specific units map bottles and cartons to a shared base-unit stock balance with separate selling prices.",
+      },
+      {
+        src: "/images/projects/selo/ss4.png",
+        alt: "Selo inventory table with base-unit balances and in-stock, low-stock, and out-of-stock states",
+        caption: "Inventory exposes base-unit balances, minimum levels, stock movements, and manual adjustment actions.",
+      },
+      {
+        src: "/images/projects/selo/ss5.png",
+        alt: "Selo returns history linking original sales to refunds and loyalty point adjustments",
+        caption: "Returns history ties refunds and restored or reversed loyalty points back to each original sale.",
+      },
+      {
+        src: "/images/projects/selo/ss6.png",
+        alt: "Selo payment report with Cash and QR collections, refunds, and net money in MMK",
+        caption: "Payment reporting separates Cash and manually confirmed QR collections from refunds for the selected date range.",
+      },
+      {
+        src: "/images/projects/selo/ss7.png",
+        alt: "Selo category management with root and child categories and active status",
+        caption: "Root and child categories keep the retail catalog organized with explicit activation controls.",
+      },
+    ],
+    githubUrl: null,
+    githubLinks: [
+      { label: "Frontend GitHub", href: "https://github.com/Kyaw-Kyaw-Sann/selo-frontend" },
+      { label: "Backend GitHub", href: "https://github.com/Kyaw-Kyaw-Sann/selo-backend" },
+    ],
+    liveUrl: null,
+    caseStudyUrl: "/projects/selo",
+    caseStudy: {
+      overview:
+        "Selo is a completed single-store retail POS learning project using Myanmar Kyat (MMK). Owners manage products, purchasing, inventory, staff, and reports; cashiers handle checkout, customers, and returns.",
+      problem:
+        "Purchasing changes stock, checkout affects inventory and customer points, and returns must correctly reverse parts of the original transaction. Separate workflows can leave inconsistent balances and unreliable history.",
+      solution:
+        "Selo receives purchased stock immediately, calculates checkout prices and stock deductions on the server, and derives refunds, loyalty adjustments, and eligible restocking from the original sale records.",
+      systemArchitecture: [
+        "React / Vite frontend → Express REST API / HttpOnly cookie → MySQL 8",
+        "Routes / Middleware → Controller / Service → Repository / parameterized SQL",
+      ],
+      technologyRoles: [
+        { technology: "React", responsibility: "TypeScript and Vite frontend with Tailwind CSS, React Router, Axios, and TanStack Query" },
+        { technology: "Validation", responsibility: "React Hook Form and Zod for forms and input validation" },
+        { technology: "Express", responsibility: "Node.js and TypeScript REST API with Owner/Cashier permissions, bcrypt, and JWT in HttpOnly cookies" },
+        { technology: "MySQL 8", responsibility: "mysql2 and raw parameterized SQL for transactions, stock, sales, and loyalty data" },
+      ],
+      featureGroups: [
+        { title: "Identity & Roles", features: ["Username/password authentication", "Owner and Cashier permissions", "Role-based dashboard"] },
+        { title: "Catalog & Units", features: ["Categories and shared units", "Product-specific selling and purchasing units", "Base-unit conversions"] },
+        { title: "Purchasing & Inventory", features: ["Suppliers and direct purchase receiving", "Stock balances, movement history, and low-stock alerts", "Manual stock adjustments"] },
+        { title: "Checkout & Sales", features: ["Server-priced checkout in MMK", "Cash or manually confirmed QR payment", "Sale history, transaction details, and receipts"] },
+        { title: "Customers & Loyalty", features: ["Customer registration", "Loyalty earning and redemption", "Customer transaction history"] },
+        { title: "Returns & Reports", features: ["Full and partial returns with refunds and loyalty adjustments", "Selective restocking", "Sales, product, payment, inventory, and cashier reports"] },
+      ],
+      engineeringChallenge:
+        "Keeping inventory, payments, and loyalty balances consistent across purchases, checkout, and repeated partial returns. Related writes run in database transactions with row locking; idempotency keys prevent duplicate processing on retries. Transaction items preserve product, unit, conversion, and price snapshots. Cumulative return calculations prevent over-returning and reconcile money refunds and points.",
+      technicalDecisions: [
+        "Raw parameterized SQL keeps database operations explicit and understandable.",
+        "Base-unit stock converts purchasing and selling quantities into one consistent balance.",
+        "Server-side calculations revalidate prices, quantities, payments, and points rather than trusting frontend totals.",
+        "Historical snapshots preserve transaction details when catalog information changes.",
+        "A focused scope: one store, two roles, manually confirmed QR payments, and layered modules.",
+      ],
+      highlightFirstScreenshot: true,
+      learnings: [
+        "Modeling connected retail workflows beyond basic CRUD.",
+        "Handling database transactions, concurrency, and request retries.",
+        "Implementing unit conversions and precise money and loyalty calculations.",
+        "Integrating a React interface with role-based Express APIs.",
+      ],
+    },
+  },
+  {
     slug: "readora",
     status: "completed",
     statusLabel: "Completed",
@@ -64,6 +165,11 @@ export const projects: Project[] = [
       },
     ],
     githubUrl: null,
+    githubLinks: [
+      { label: "Frontend GitHub", href: "https://github.com/Kyaw-Kyaw-Sann/readora-web" },
+      { label: "Backend GitHub", href: "https://github.com/Kyaw-Kyaw-Sann/readora-backend" },
+      { label: "Readora GitHub", href: "https://github.com/Kyaw-Kyaw-Sann/readora" },
+    ],
     liveUrl: null,
     caseStudyUrl: "/projects/readora",
     caseStudy: {
@@ -219,6 +325,10 @@ export const projects: Project[] = [
       },
     ],
     githubUrl: null,
+    githubLinks: [
+      { label: "Frontend GitHub", href: "https://github.com/Kyaw-Kyaw-Sann/quickseat-frontend" },
+      { label: "Backend GitHub", href: "https://github.com/Kyaw-Kyaw-Sann/quickseat" },
+    ],
     liveUrl: null,
     caseStudyUrl: "/projects/quickseat",
     caseStudy: {
@@ -380,6 +490,10 @@ export const projects: Project[] = [
       },
     ],
     githubUrl: null,
+    githubLinks: [
+      { label: "Frontend GitHub", href: "https://github.com/Kyaw-Kyaw-Sann/notiva-web" },
+      { label: "Backend GitHub", href: "https://github.com/Kyaw-Kyaw-Sann/notiva-api" },
+    ],
     liveUrl: null,
     caseStudyUrl: "/projects/notiva",
     caseStudy: {

@@ -27,7 +27,7 @@ export default function ResumePage() {
   return (
     <>
       <Navbar />
-      <main className="resume-page">
+      <main className="resume-page pt-20">
         <PageContainer>
           <header className="resume-hero border-b border-border py-14 sm:py-20 lg:py-24">
             <Link href="/" className="editorial-link text-sm text-muted">
