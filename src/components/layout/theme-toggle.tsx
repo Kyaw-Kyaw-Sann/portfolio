@@ -38,7 +38,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={label}
       aria-pressed={isLight}
-      className="inline-flex size-10 items-center justify-center rounded-md border border-border-strong bg-ink text-muted transition-[background-color,border-color,color,transform] duration-200 hover:-translate-y-px hover:border-signal hover:bg-surface-subtle hover:text-foreground"
+      className="inline-flex size-9 items-center justify-center rounded-full border-0 bg-transparent text-muted transition-[background-color,color] duration-150 hover:bg-surface-raised hover:text-foreground"
     >
       {isLight ? <Moon aria-hidden="true" size={18} /> : <Sun aria-hidden="true" size={18} />}
     </button>

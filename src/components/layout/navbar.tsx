@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { BrandMark } from "./brand-mark";
-import { PageContainer } from "./page-container";
 import { ThemeToggle } from "./theme-toggle";
+import { PageContainer } from "./page-container";
 
 const links = [
   { href: "/#projects", label: "Projects" },
@@ -26,10 +26,17 @@ export function Navbar() {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   function closeMenu() {
     dialog.current?.close();
   }
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -50,57 +57,71 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-xl">
-      <PageContainer className="flex min-h-20 items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="group flex min-w-0 items-center gap-3 rounded-md"
-          aria-label={`${site.name} — Home`}
-        >
-          <BrandMark />
-          <span className="hidden min-w-0 sm:block">
-            <span className="block truncate text-sm font-semibold tracking-tight text-foreground">
-              {site.name}
-            </span>
-            <span className="mt-0.5 block text-[0.65rem] uppercase tracking-[0.16em] text-muted transition-colors group-hover:text-signal-soft">
-              {site.role}
-            </span>
-          </span>
-        </Link>
-
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 text-sm md:flex">
-          {links.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="nav-link"
-              aria-current={!link.external && link.href === pathname ? "page" : undefined}
-              {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex shrink-0 items-center gap-2">
-          <ThemeToggle />
-          <button
-            ref={trigger}
-            type="button"
-            className="grid size-11 place-items-center rounded-md border border-border-strong bg-ink text-muted transition-[background-color,border-color,color] duration-200 hover:border-signal hover:bg-surface-subtle hover:text-foreground md:hidden"
-            aria-label="Open navigation menu"
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
-            onClick={() => {
-              dialog.current?.showModal();
-              setOpen(true);
-            }}
+    <>
+      <header
+        className={`site-header${scrolled ? " site-header--scrolled" : ""}`}
+        aria-label="Site header"
+      >
+        <PageContainer className="site-header-inner">
+          {/* Brand logo — left anchor */}
+          <Link
+            href="/"
+            aria-label={`${site.name} — Home`}
+            className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-offset-4"
           >
-            <Menu size={21} aria-hidden="true" />
-          </button>
-        </div>
-      </PageContainer>
+            <span className="header-logo">
+              <BrandMark className="size-8" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-semibold tracking-tight text-foreground">{site.name}</span>
+              <span className="mt-0.5 block text-xs leading-4 text-muted">{site.role}</span>
+            </span>
+          </Link>
 
+          {/* Desktop navigation links */}
+          <nav aria-label="Primary navigation" className="ml-auto hidden items-center gap-5 md:flex lg:gap-7">
+            {links.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="nav-link text-sm"
+                aria-current={!link.external && link.href === pathname ? "page" : undefined}
+                {...(link.external ? { target: "_blank", rel: "noreferrer" } : {})}
+              >
+                {link.label}
+                {link.external && (
+                  <ArrowUpRight
+                    size={11}
+                    className="ml-0.5 inline opacity-50"
+                    aria-hidden="true"
+                  />
+                )}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Controls: theme toggle + mobile hamburger */}
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <button
+              ref={trigger}
+              type="button"
+              className="grid size-9 place-items-center rounded-full text-muted transition-colors duration-150 hover:bg-surface-raised hover:text-foreground md:hidden"
+              aria-label="Open navigation menu"
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+              onClick={() => {
+                dialog.current?.showModal();
+                setOpen(true);
+              }}
+            >
+              <Menu size={18} aria-hidden="true" />
+            </button>
+          </div>
+        </PageContainer>
+      </header>
+
+      {/* Mobile drawer */}
       <dialog
         ref={dialog}
         id="mobile-navigation"
@@ -169,6 +190,6 @@ export function Navbar() {
           </div>
         </div>
       </dialog>
-    </header>
+    </>
   );
 }

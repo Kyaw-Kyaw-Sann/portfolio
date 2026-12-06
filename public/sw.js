@@ -1,10 +1,11 @@
-const CACHE_NAME = "portfolio-shell-v2";
+const CACHE_NAME = "portfolio-shell-v3";
 const APP_ROUTES = [
   "/",
   "/resume",
   "/projects/readora",
   "/projects/quickseat",
   "/projects/notiva",
+  "/projects/selo",
   "/icons/icon-192x192.png",
   "/icons/icon-512x512.png",
   "/icons/icon-maskable-512x512.png",

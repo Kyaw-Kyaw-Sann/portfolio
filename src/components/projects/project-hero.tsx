@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonClassName } from "@/components/ui/button";
 import { ProjectImage } from "@/components/ui/project-image";
 import type { Project } from "@/types/portfolio";
+import { ProjectRepositoryLinks } from "@/components/projects/project-repository-links";
 
 export function ProjectHero({ project }: { project: Project }) {
   const screenshot = project.screenshots[0];
@@ -41,11 +42,7 @@ export function ProjectHero({ project }: { project: Project }) {
                   View screenshots
                 </Link>
               ) : null}
-              {project.githubUrl ? (
-                <a href={project.githubUrl} target="_blank" rel="noreferrer" className={buttonClassName("secondary", "gap-2")}>
-                  GitHub <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              ) : null}
+              <ProjectRepositoryLinks project={project} className={buttonClassName("secondary", "gap-2")} />
               {project.liveUrl ? (
                 <a href={project.liveUrl} target="_blank" rel="noreferrer" className={buttonClassName("secondary", "gap-2")}>
                   Live demo <ArrowUpRight size={16} aria-hidden="true" />

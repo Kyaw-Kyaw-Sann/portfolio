@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { PageContainer } from "@/components/layout/page-container";
 import { buttonClassName } from "@/components/ui/button";
 import { site } from "@/data/site";
+import { technologyGroups } from "@/data/stack";
 
 export function HeroSection() {
   return (
@@ -16,8 +17,14 @@ export function HeroSection() {
               <span>{site.hero.highlight}</span>
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted">
+            <p className="mt-6 max-w-xl text-base leading-7 text-muted">
               {site.hero.description}
+            </p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
+              Also experienced with {technologyGroups
+                .filter((group) => group.focus === "additional")
+                .flatMap((group) => group.technologies)
+                .join(" · ")}.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
@@ -38,8 +45,8 @@ export function HeroSection() {
                 src="/portfolio.jpg"
                 alt={`Portrait of ${site.name}`}
                 fill
-                priority
-                sizes="(min-width: 768px) 304px, 70vw"
+                preload
+                sizes="(min-width: 768px) 280px, (min-width: 640px) 240px, 176px"
                 className="object-cover object-top"
               />
             </div>

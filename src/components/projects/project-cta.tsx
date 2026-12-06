@@ -4,6 +4,7 @@ import { PageContainer } from "@/components/layout/page-container";
 import { Section } from "@/components/layout/section";
 import { buttonClassName } from "@/components/ui/button";
 import type { Project } from "@/types/portfolio";
+import { ProjectRepositoryLinks } from "@/components/projects/project-repository-links";
 
 export function ProjectCta({ project }: { project: Project }) {
   return (
@@ -12,12 +13,10 @@ export function ProjectCta({ project }: { project: Project }) {
         <div className="case-cta-panel">
           <div>
             <h2 className="max-w-2xl text-3xl font-semibold tracking-[-0.045em] text-white sm:text-5xl">Explore the rest of the work.</h2>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-blue-100/80">See the other completed products or verify this project when public links are available.</p>
+            <p className="mt-4 max-w-xl text-sm leading-6 text-blue-100/80">Explore the other projects or verify this project when public links are available.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            {project.githubUrl ? <a href={project.githubUrl} target="_blank" rel="noreferrer" className={buttonClassName("secondary", "gap-2 border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10")}>
-              GitHub <ArrowUpRight size={16} aria-hidden="true" />
-            </a> : null}
+            <ProjectRepositoryLinks project={project} className={buttonClassName("secondary", "gap-2 border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10")} />
             {project.liveUrl ? <a href={project.liveUrl} target="_blank" rel="noreferrer" className={buttonClassName("secondary", "gap-2 border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10")}>
               Live demo <ArrowUpRight size={16} aria-hidden="true" />
             </a> : null}

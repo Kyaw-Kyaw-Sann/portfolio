@@ -1,20 +1,53 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "@/data/site";
-import { BrandMark } from "./brand-mark";
 import { PageContainer } from "./page-container";
 
 export function Footer() {
+  const year = new Date().getFullYear();
+  const githubLink = site.socialLinks.find((l) => l.label === "GitHub");
+  const emailLink = site.socialLinks.find((l) => l.label === "Email");
+
   return (
-    <footer className="border-t border-border bg-ink/40 py-8">
-      <PageContainer className="flex flex-col gap-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <Link href="/" aria-label={`${site.name} — Home`} className="flex items-center gap-3 rounded-md">
-          <BrandMark className="size-9" />
-          <span>
-            <span className="block font-medium text-foreground">{site.name}</span>
-            <span className="mt-0.5 block text-xs">© {new Date().getFullYear()} Portfolio</span>
+    <footer className="big-footer border-t border-border">
+      <PageContainer>
+        {/* Giant decorative name */}
+        <p className="big-footer-name" aria-hidden="true">
+          {site.name}
+        </p>
+
+        {/* Footer links */}
+        <nav aria-label="Footer navigation" className="big-footer-links">
+          {githubLink && (
+            <a
+              href={githubLink.href}
+              className="big-footer-link"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
+          {emailLink && (
+            <a href={emailLink.href} className="big-footer-link">
+              Email
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          )}
+          <Link href={site.resumeUrl} className="big-footer-link">
+            Resume
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+        </nav>
+
+        {/* Bottom bar */}
+        <div className="big-footer-bottom">
+          <span className="text-xs uppercase tracking-[0.14em] text-signal-soft">
+            {site.role}
           </span>
-        </Link>
-        <p className="text-xs uppercase tracking-[0.14em] text-signal-soft">{site.role}</p>
+          <span className="text-xs text-muted">© {year}</span>
+        </div>
       </PageContainer>
     </footer>
   );
