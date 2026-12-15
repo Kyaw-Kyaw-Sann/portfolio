@@ -1,50 +1,85 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download, MapPin, Send } from "lucide-react";
 import Link from "next/link";
 import { PageContainer } from "@/components/layout/page-container";
 import { Section } from "@/components/layout/section";
 import { EmailContact } from "@/components/ui/email-contact";
+import { resume } from "@/data/resume";
 import { site } from "@/data/site";
 
 export function ContactSection() {
-  const externalLinks = site.socialLinks.filter((link) => link.label !== "Email");
+  const githubLink = site.socialLinks.find((link) => link.label === "GitHub");
+  const telegramLink = site.socialLinks.find((link) => link.label === "Telegram");
 
   return (
     <Section id="contact" aria-labelledby="contact-heading" className="contact-section border-t border-border">
       <PageContainer>
         <div data-reveal className="contact-panel">
-          <div className="grid gap-10 lg:grid-cols-[1fr_0.82fr] lg:items-end">
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
             <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-white">
+                <span aria-hidden="true" className="size-2 rounded-full bg-emerald-300" />
+                Open to Junior Full-Stack roles
+              </p>
+
               <h2
                 id="contact-heading"
-                className="max-w-3xl text-4xl font-semibold tracking-[-0.05em] text-white sm:text-6xl lg:text-7xl"
+                className="mt-5 max-w-3xl text-3xl font-semibold tracking-[-0.05em] text-white sm:text-4xl lg:text-5xl"
               >
                 Let&apos;s build something useful.
               </h2>
-              <p className="mt-6 max-w-xl text-base leading-7 text-blue-100/80">
+              <p className="mt-5 max-w-xl text-base leading-7 text-blue-100/85">
                 I am open to conversations about junior full-stack opportunities and practical software projects.
+              </p>
+              <p className="mt-4 inline-flex items-center gap-2 text-xs text-blue-100/80 sm:text-sm">
+                <MapPin size={15} className="shrink-0" aria-hidden="true" />
+                Based in Yangon · Open to on-site &amp; remote · Usually replies within 24 hours
               </p>
             </div>
 
             <div className="contact-actions border-t border-white/20 pt-6 text-white lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
               <EmailContact />
 
-              <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm">
-                {externalLinks.map((link) => (
+              <div className="mt-6 border-t border-white/15 pt-5">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-blue-100/75">
+                  Quick channels
+                </p>
+                <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                  {telegramLink ? (
+                    <a
+                      href={telegramLink.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="contact-link"
+                    >
+                      <Send size={15} aria-hidden="true" />
+                      Telegram (@kyawhsan0)
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  ) : null}
+                  {githubLink ? (
+                    <a
+                      href={githubLink.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="contact-link"
+                    >
+                      GitHub
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  ) : null}
+                  <Link href={site.resumeUrl} className="contact-link">
+                    Resume
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </Link>
                   <a
-                    key={link.label}
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
+                    href={resume.downloadUrl}
+                    download="Kyaw_Kyaw_Hsan_Resume.pdf"
                     className="contact-link"
                   >
-                    {link.label}
-                    <ArrowUpRight size={16} aria-hidden="true" />
+                    <Download size={15} aria-hidden="true" />
+                    Download PDF
                   </a>
-                ))}
-                <Link href={site.resumeUrl} className="contact-link">
-                  Resume
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </Link>
+                </div>
               </div>
             </div>
           </div>

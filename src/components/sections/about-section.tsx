@@ -10,7 +10,7 @@ export function AboutSection() {
       <PageContainer>
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.65fr)] lg:gap-24">
           <div data-reveal>
-            <h2 id="about-heading" className="text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">
+            <h2 id="about-heading" className="text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-[2.75rem]">
               Building is how I learn.
             </h2>
             <div className="about-statement mt-8 space-y-6 border-l border-signal pl-6 sm:pl-8">

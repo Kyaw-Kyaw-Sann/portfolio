@@ -11,7 +11,7 @@ export function CoreStackSection() {
           <div data-reveal>
             <h2
               id="stack-heading"
-              className="max-w-lg text-4xl font-semibold tracking-[-0.045em] sm:text-5xl"
+              className="max-w-lg text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-[2.75rem]"
             >
               A focused stack for complete products.
             </h2>

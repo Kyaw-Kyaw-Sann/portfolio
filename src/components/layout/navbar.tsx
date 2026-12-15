@@ -11,6 +11,7 @@ import { PageContainer } from "./page-container";
 
 const links = [
   { href: "/#projects", label: "Projects" },
+  { href: "/writing", label: "Writing" },
   { href: "/#about", label: "About" },
   { href: site.resumeUrl, label: "Resume" },
   {
@@ -67,14 +68,14 @@ export function Navbar() {
           <Link
             href="/"
             aria-label={`${site.name} — Home`}
-            className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-offset-4"
+            className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-offset-4"
           >
             <span className="header-logo">
-              <BrandMark className="size-8" />
+              <BrandMark className="size-9" />
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-sm font-semibold tracking-tight text-foreground">{site.name}</span>
-              <span className="mt-0.5 block text-xs leading-4 text-muted">{site.role}</span>
+              <span className="block truncate text-sm font-semibold leading-tight tracking-tight text-foreground">{site.name}</span>
+              <span className="mt-1 block truncate text-xs leading-tight text-muted">{site.role}</span>
             </span>
           </Link>
 

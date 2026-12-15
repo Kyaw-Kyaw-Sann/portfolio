@@ -26,6 +26,10 @@ export const site: SiteContent = {
       href: "https://github.com/Kyaw-Kyaw-Sann",
     },
     {
+      label: "Telegram",
+      href: "https://t.me/kyawhsan0",
+    },
+    {
       label: "Email",
       href: "mailto:kyawhsan042219@gmail.com",
     },
