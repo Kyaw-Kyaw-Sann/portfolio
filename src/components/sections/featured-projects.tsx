@@ -53,7 +53,7 @@ function ProjectPreview({ project, index }: { project: Project; index: number })
 
       <div className="mb-8 flex items-start justify-between gap-5 lg:mb-10">
         <div className="flex items-baseline gap-5">
-          <span className="font-mono text-sm text-signal-soft">0{index + 1}</span>
+          <span className="font-mono text-sm text-signal-soft">{index + 1}.</span>
           <div>
             <h3 className="text-3xl font-semibold tracking-[-0.04em] sm:text-5xl">{project.name}</h3>
             <p className="mt-2 text-sm text-muted sm:text-base">{project.tagline}</p>
@@ -134,7 +134,7 @@ export function FeaturedProjects() {
         <div className="grid gap-6 border-b border-border pb-10 md:grid-cols-[1fr_0.7fr] md:items-end">
           <h2
             id="projects-heading"
-            className="max-w-2xl text-4xl font-semibold tracking-[-0.045em] sm:text-5xl lg:text-6xl"
+            className="max-w-2xl text-3xl font-semibold tracking-[-0.045em] sm:text-4xl lg:text-[2.75rem]"
           >
             Products built from end to end.
           </h2>

@@ -11,16 +11,16 @@ export function ProjectHero({ project }: { project: Project }) {
   const screenshot = project.screenshots[0];
 
   return (
-    <section className="case-study-hero border-b border-border py-12 sm:py-16 lg:py-20">
+    <section className="case-study-hero border-b border-border py-8 sm:py-10 lg:py-12">
       <PageContainer>
         <Link href="/#projects" className="editorial-link text-sm text-muted">
           <ArrowLeft size={16} aria-hidden="true" />
           Back to projects
         </Link>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.18fr)_minmax(20rem,0.82fr)] lg:items-end lg:gap-20">
+        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.18fr)_minmax(20rem,0.82fr)] lg:items-end lg:gap-12">
           <div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <Badge tone="signal">{project.statusLabel}</Badge>
               {project.stack.map((technology) => (
                 <Badge key={technology} tone={technology === "AI Integration" ? "accent" : "default"}>
@@ -28,15 +28,15 @@ export function ProjectHero({ project }: { project: Project }) {
                 </Badge>
               ))}
             </div>
-            <h1 className="mt-7 text-5xl font-semibold tracking-[-0.06em] sm:text-7xl lg:text-8xl">
+            <h1 className="mt-5 text-4xl font-semibold tracking-[-0.05em] sm:text-5xl lg:text-[3.5rem]">
               {project.name}.
             </h1>
-            <p className="mt-5 text-xl leading-8 text-foreground sm:text-2xl">{project.tagline}</p>
-            <p className="mt-5 max-w-3xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            <p className="mt-3 text-lg leading-7 text-foreground sm:text-xl">{project.tagline}</p>
+            <p className="mt-3 max-w-3xl text-base leading-7 text-muted">
               {project.description}
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               {project.screenshots.length > 1 ? (
                 <Link href="#screenshots" className={buttonClassName("primary")}>
                   View screenshots
@@ -64,7 +64,7 @@ export function ProjectHero({ project }: { project: Project }) {
         </div>
 
         {screenshot ? (
-          <figure className="case-hero-media mt-12 sm:mt-16">
+          <figure className="case-hero-media mt-8 sm:mt-10">
             <div className="relative aspect-[16/9] overflow-hidden border border-border bg-surface">
               <ProjectImage
                 src={screenshot.src}

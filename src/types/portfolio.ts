@@ -1,5 +1,5 @@
 export type SocialLink = {
-  label: "GitHub" | "Email";
+  label: "GitHub" | "Email" | "Telegram";
   href: string;
 };
 
@@ -106,4 +106,18 @@ export type Project = {
   liveUrl: string | null;
   caseStudyUrl: string;
   caseStudy: ProjectCaseStudy;
+};
+
+export type WritingPostMeta = {
+  slug: string;
+  title: string;
+  date: string;
+  summary: string;
+  tags: string[];
+  published: boolean;
+  readingTimeMinutes: number;
+};
+
+export type WritingPost = WritingPostMeta & {
+  contentHtml: string;
 };

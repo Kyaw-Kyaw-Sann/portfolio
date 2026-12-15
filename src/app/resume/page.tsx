@@ -29,18 +29,18 @@ export default function ResumePage() {
       <Navbar />
       <main className="resume-page pt-20">
         <PageContainer>
-          <header className="resume-hero border-b border-border py-14 sm:py-20 lg:py-24">
+          <header className="resume-hero border-b border-border py-8 sm:py-10 lg:py-12">
             <Link href="/" className="editorial-link text-sm text-muted">
               <ArrowLeft size={16} aria-hidden="true" />
               Back home
             </Link>
 
-            <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_0.72fr] lg:items-end">
+            <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_0.72fr] lg:items-end">
               <div>
-                <h1 className="text-5xl font-semibold tracking-[-0.06em] sm:text-7xl lg:text-8xl">
+                <h1 className="text-4xl font-semibold tracking-[-0.05em] sm:text-5xl">
                   Resume.
                 </h1>
-                <p className="mt-7 max-w-3xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">
+                <p className="mt-4 max-w-3xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
                   {resume.summary}
                 </p>
               </div>
@@ -61,17 +61,17 @@ export default function ResumePage() {
             </div>
           </header>
 
-          <div className="resume-layout grid gap-14 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-20 lg:py-24">
-            <div className="space-y-16">
+          <div className="resume-layout grid gap-10 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-12 lg:py-14">
+            <div className="space-y-10">
               <section aria-labelledby="experience-heading">
                 <h2 id="experience-heading" className="resume-section-heading">
                   Experience
                 </h2>
-                <div className="mt-7 border-t border-border">
+                <div className="mt-4 border-t border-border">
                   {resume.experience.map((experience) => (
                     <article
                       key={`${experience.company}-${experience.role}`}
-                      className="grid gap-5 border-b border-border py-7 sm:grid-cols-[10rem_1fr]"
+                      className="grid gap-4 border-b border-border py-5 sm:grid-cols-[10rem_1fr]"
                     >
                       <div className="font-mono text-xs leading-5 text-signal-soft">
                         <p>{experience.period}</p>
@@ -100,13 +100,13 @@ export default function ResumePage() {
                   </Link>
                 </div>
 
-                <div className="mt-7 border-t border-border">
+                <div className="mt-4 border-t border-border">
                   {selectedProjects.map((project, index) => (
                     <article
                       key={project.slug}
-                      className="group grid gap-5 border-b border-border py-7 sm:grid-cols-[3rem_1fr_auto] sm:items-start"
+                      className="group grid gap-4 border-b border-border py-5 sm:grid-cols-[2.5rem_1fr_auto] sm:items-start"
                     >
-                      <span className="font-mono text-xs text-signal-soft">0{index + 1}</span>
+                      <span className="font-mono text-xs text-signal-soft">{index + 1}.</span>
                       <div>
                         <h3 className="text-xl font-semibold tracking-tight">{project.name}</h3>
                         <p className="mt-1 text-sm text-muted">{project.tagline}</p>
@@ -132,7 +132,7 @@ export default function ResumePage() {
               </section>
             </div>
 
-            <aside className="space-y-12 lg:border-l lg:border-border lg:pl-8" aria-label="Resume details">
+            <aside className="space-y-8 lg:border-l lg:border-border lg:pl-8" aria-label="Resume details">
               <section aria-labelledby="skills-heading">
                 <h2 id="skills-heading" className="resume-section-heading">
                   Technical focus
