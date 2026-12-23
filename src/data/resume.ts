@@ -4,9 +4,9 @@ import type { ResumeContent } from "@/types/portfolio";
 
 export const resume: ResumeContent = {
   summary:
-    "Junior full-stack developer and final-year Computer Science student gaining professional experience with Next.js, React, Express, and MySQL while bringing project experience in Spring Boot, PostgreSQL, and React Native.",
+    "Full-stack developer and final-year Computer Science student with experience in Next.js, React, Express, and MySQL, alongside project work in Spring Boot, PostgreSQL, and React Native.",
   experience: [currentExperience],
   skillGroups: technologyGroups,
-  selectedProjectSlugs: ["notiva", "quickseat", "readora"],
+  selectedProjectSlugs: ["selo", "notiva", "readora", "quickseat"],
   downloadUrl: "/resume/Kyaw_Kyaw_Hsan_Resume.pdf",
 };

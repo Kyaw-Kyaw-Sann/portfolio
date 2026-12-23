@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Rss } from "lucide-react";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { PageContainer } from "@/components/layout/page-container";
@@ -30,22 +29,13 @@ export default function WritingPage() {
       <main className="pt-20">
         <section className="case-study-hero border-b border-border py-10 sm:py-12 lg:py-14">
           <PageContainer>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <h1 className="text-4xl font-semibold tracking-[-0.05em] sm:text-5xl">
-                  Writing.
-                </h1>
-                <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-                  Practical engineering notes, architecture decisions, and lessons learned while building web and mobile systems.
-                </p>
-              </div>
-              <a
-                href="/rss.xml"
-                className="editorial-link text-sm text-muted"
-              >
-                <Rss size={15} aria-hidden="true" />
-                RSS feed
-              </a>
+            <div>
+              <h1 className="text-4xl font-semibold tracking-[-0.05em] sm:text-5xl">
+                Writing.
+              </h1>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">
+                Practical engineering notes, architecture decisions, and lessons learned while building web and mobile systems.
+              </p>
             </div>
           </PageContainer>
         </section>

@@ -13,22 +13,21 @@ export function ContactSection() {
   return (
     <Section id="contact" aria-labelledby="contact-heading" className="contact-section border-t border-border">
       <PageContainer>
-        <div data-reveal className="contact-panel">
+        <div className="contact-panel">
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium text-white">
-                <span aria-hidden="true" className="size-2 rounded-full bg-emerald-300" />
-                Open to Junior Full-Stack roles
+              <p className="text-sm font-medium text-blue-100">
+                Open to Full-Stack Developer roles
               </p>
 
               <h2
                 id="contact-heading"
-                className="mt-5 max-w-3xl text-3xl font-semibold tracking-[-0.05em] text-white sm:text-4xl lg:text-5xl"
+                className="mt-3 max-w-3xl text-3xl font-semibold tracking-[-0.05em] text-white sm:text-4xl lg:text-5xl"
               >
                 Let&apos;s build something useful.
               </h2>
               <p className="mt-5 max-w-xl text-base leading-7 text-blue-100/85">
-                I am open to conversations about junior full-stack opportunities and practical software projects.
+                I am open to conversations about full-stack developer opportunities and practical software projects.
               </p>
               <p className="mt-4 inline-flex items-center gap-2 text-xs text-blue-100/80 sm:text-sm">
                 <MapPin size={15} className="shrink-0" aria-hidden="true" />
@@ -40,7 +39,7 @@ export function ContactSection() {
               <EmailContact />
 
               <div className="mt-6 border-t border-white/15 pt-5">
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-blue-100/75">
+                <p className="text-xs font-medium text-blue-100/80">
                   Quick channels
                 </p>
                 <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">

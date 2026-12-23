@@ -1,10 +1,10 @@
 import type { ProfessionalExperience } from "@/types/portfolio";
 
 export const currentExperience: ProfessionalExperience = {
-  role: "Full-Stack Developer Intern",
+  role: "Full-Stack Developer",
   company: "Estrella Star Technology Solution",
-  engagement: "Internship",
+  engagement: "Experience",
   period: "Present",
   summary:
-    "Gaining professional full-stack development experience while contributing to a point-of-sale software project with Next.js, React, Express, and MySQL.",
+    "Building and maintaining full-stack point-of-sale software with Next.js, React, Express, and MySQL.",
 };
