@@ -39,7 +39,7 @@ function ProjectMedia({ project }: { project: Project }) {
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article className="project-showcase group relative flex h-full flex-col rounded-md border border-border bg-surface-subtle p-5 transition-colors duration-200 hover:border-border-strong sm:p-6">
+    <article className="project-showcase group relative flex h-full min-w-0 flex-col rounded-md border border-border bg-surface-subtle p-4 transition-colors duration-200 hover:border-border-strong sm:p-6">
       <Link
         href={project.caseStudyUrl}
         scroll
@@ -47,18 +47,18 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         className="absolute inset-0 z-10 rounded-md focus-visible:outline-offset-4"
       />
 
-      <div className="pointer-events-none">
+      <div className="pointer-events-none min-w-0">
         <ProjectMedia project={project} />
       </div>
 
-      <div className="pointer-events-none mt-5 flex flex-1 flex-col">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-baseline gap-3">
-            <span className="font-mono text-2xl font-semibold tracking-tight text-signal-soft sm:text-3xl">
+      <div className="pointer-events-none mt-4 flex min-w-0 flex-1 flex-col sm:mt-5">
+        <div className="flex min-w-0 items-start justify-between gap-3 sm:gap-4">
+          <div className="flex min-w-0 items-baseline gap-2.5 sm:gap-3">
+            <span className="shrink-0 font-mono text-xl font-semibold tracking-tight text-signal-soft sm:text-3xl">
               {index + 1}.
             </span>
-            <div>
-              <h3 className="text-2xl font-semibold tracking-[-0.035em] sm:text-3xl">
+            <div className="min-w-0">
+              <h3 className="text-xl font-semibold tracking-[-0.035em] sm:text-3xl">
                 {project.name}
               </h3>
               <p className="mt-1 text-sm text-muted">{project.tagline}</p>
@@ -71,7 +71,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           />
         </div>
 
-        <p className="mt-3 font-mono text-xs text-signal-soft">
+        <p className="mt-3 break-words font-mono text-xs text-signal-soft">
           {project.stack.join(" · ")}
         </p>
 
@@ -79,11 +79,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {project.description}
         </p>
 
-        <ul className="mt-4 space-y-1.5 border-t border-border pt-4 text-sm leading-6 text-muted">
+        <ul className="mt-4 space-y-2 border-t border-border pt-4 text-sm leading-6 text-muted">
           {project.highlights.slice(0, 2).map((highlight) => (
-            <li key={highlight} className="line-clamp-1 flex items-center gap-2.5">
-              <span aria-hidden="true" className="size-1 shrink-0 rounded-full bg-signal" />
-              <span className="truncate">{highlight}</span>
+            <li key={highlight} className="flex min-w-0 items-start gap-2.5">
+              <span aria-hidden="true" className="mt-2.5 size-1 shrink-0 rounded-full bg-signal" />
+              <span className="line-clamp-2 min-w-0">{highlight}</span>
             </li>
           ))}
         </ul>
@@ -92,7 +92,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <Link
             href={project.caseStudyUrl}
             scroll
-            className={buttonClassName("primary", "pointer-events-auto gap-2")}
+            className={buttonClassName("primary", "pointer-events-auto w-full justify-center gap-2 sm:w-auto")}
           >
             Case study
             <ArrowRight size={16} aria-hidden="true" />
@@ -119,7 +119,7 @@ export function FeaturedProjects() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-5 md:grid-cols-2 sm:mt-10 sm:gap-6">
           {orderedProjects.map((project, index) => (
             <ProjectCard key={project.slug} project={project} index={index} />
           ))}
