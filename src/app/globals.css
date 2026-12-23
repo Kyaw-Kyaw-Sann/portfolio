@@ -21,8 +21,8 @@
   --motion-base: 240ms;
   --motion-slow: 650ms;
   --ease-out: cubic-bezier(0.2, 0.65, 0.3, 1);
-  --font-sans: var(--font-jakarta), Arial, Helvetica, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-ibm-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html[data-theme="light"] {
@@ -114,11 +114,7 @@ html[data-theme="light"] .brand-logo--dark { opacity: 0; }
 .mobile-drawer[open] { animation: drawer-in var(--motion-base) ease-out; }
 .drawer-content { display: flex; flex-direction: column; min-height: 100%; padding: 1.5rem; }
 @keyframes drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
-main section, [data-reveal] { transition: opacity var(--motion-slow) ease, translate var(--motion-slow) var(--ease-out); }
-.reveal-pending { opacity: 0; translate: 0 20px; }
-.reveal-pending:focus-within { opacity: 1; translate: none; }
 main { overflow-wrap: anywhere; }
-@media (prefers-reduced-motion: reduce) { .reveal-pending { opacity: 1; translate: none; } }
 
 body {
   margin: 0;
@@ -145,11 +141,9 @@ body {
 
 .technical-label {
   color: var(--signal-soft);
-  font-family: monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.5;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 
@@ -167,37 +161,15 @@ body {
 }
 
 .stack-section {
-  background:
-    linear-gradient(90deg, color-mix(in srgb, var(--signal) 6%, transparent), transparent 32%),
-    var(--surface-subtle);
+  background: var(--surface-subtle);
 }
 
 .stack-group--current {
   position: relative;
 }
 
-.stack-group--current::before {
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: min(35%, 10rem);
-  height: 2px;
-  background: var(--signal);
-  content: "";
-}
-
 .about-statement {
   position: relative;
-}
-
-.about-statement::before {
-  position: absolute;
-  top: 0;
-  left: -1px;
-  width: 1px;
-  height: 38%;
-  background: var(--signal-soft);
-  content: "";
 }
 
 .contact-section {
@@ -209,18 +181,6 @@ body {
   overflow: hidden;
   padding: clamp(2rem, 6vw, 5rem);
   background: var(--signal-strong);
-}
-
-.contact-panel::after {
-  position: absolute;
-  right: -7rem;
-  bottom: -11rem;
-  width: 24rem;
-  height: 24rem;
-  border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
 }
 
 .contact-actions .editorial-link,
@@ -255,23 +215,11 @@ body {
 }
 
 .resume-page {
-  background:
-    linear-gradient(130deg, color-mix(in srgb, var(--signal) 5%, transparent), transparent 28rem),
-    var(--background);
+  background: var(--background);
 }
 
 .resume-hero {
   position: relative;
-}
-
-.resume-hero::after {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  width: min(30%, 14rem);
-  height: 2px;
-  background: var(--signal);
-  content: "";
 }
 
 .resume-section-heading {
@@ -288,9 +236,7 @@ body {
 }
 
 .case-study-hero {
-  background:
-    linear-gradient(125deg, color-mix(in srgb, var(--signal) 7%, transparent), transparent 34rem),
-    var(--background);
+  background: var(--background);
 }
 
 .case-hero-media,

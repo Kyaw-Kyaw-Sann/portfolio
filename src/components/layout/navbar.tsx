@@ -185,8 +185,8 @@ export function Navbar() {
 
           <div className="mt-auto border-t border-border pt-6 text-sm text-muted">
             <p>{site.role}</p>
-            <p className="mt-2 text-xs uppercase tracking-[0.14em] text-signal-soft">
-              Portfolio / 2026
+            <p className="mt-2 text-xs text-signal-soft">
+              Portfolio · 2026
             </p>
           </div>
         </div>

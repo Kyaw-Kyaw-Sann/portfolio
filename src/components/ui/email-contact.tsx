@@ -31,7 +31,7 @@ export function EmailContact() {
 
   return (
     <div className="min-w-0">
-      <p className="font-mono text-xs uppercase tracking-[0.14em] text-blue-100/75">
+      <p className="text-xs font-medium text-blue-100/80">
         Direct email
       </p>
       <a

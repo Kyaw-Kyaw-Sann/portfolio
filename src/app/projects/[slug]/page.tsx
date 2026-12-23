@@ -2,10 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
-import { FeatureGroups } from "@/components/projects/feature-groups";
 import { ProjectCta } from "@/components/projects/project-cta";
 import { ProjectHero } from "@/components/projects/project-hero";
-import { ProjectLearnings } from "@/components/projects/project-learnings";
 import { ProjectOverview } from "@/components/projects/project-overview";
 import { ScreenshotGallery } from "@/components/projects/screenshot-gallery";
 import { SystemArchitecture } from "@/components/projects/system-architecture";
@@ -52,9 +50,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <ProjectHero project={project} />
         <ProjectOverview project={project} />
         <SystemArchitecture project={project} />
-        <FeatureGroups project={project} />
         <ScreenshotGallery project={project} />
-        <ProjectLearnings project={project} />
         <ProjectCta project={project} />
       </main>
       <Footer />

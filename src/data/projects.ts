@@ -11,45 +11,45 @@ export const projects: Project[] = [
       "A single-store retail POS connecting purchasing, inventory, checkout, loyalty, and returns through a React frontend and Express/MySQL backend.",
     stack: ["React", "TypeScript", "Express", "MySQL"],
     highlights: [
-      "Multi-unit products with purchase receiving and stock movement history.",
-      "Server-priced Cash and manually confirmed QR checkout with customer loyalty.",
-      "Partial returns with refunds, points adjustments, and selective restocking.",
+      "Multi-unit products with purchase receiving, stock movement history, and low-stock alerts.",
+      "Fast POS checkout with global barcode scanning, Cash/QR payment, loyalty points, and universal receipt printing.",
+      "Cumulative partial returns with refunds, points adjustments, selective restocking, and visual sales reports.",
     ],
     screenshots: [
       {
-        src: "/images/projects/selo/ss1.png",
-        alt: "Selo POS checkout with product search, sale cart, MMK totals, and Cash or QR payment selection",
-        caption: "POS checkout brings product search, cart quantities, customer selection, and payment entry into one workflow.",
+        src: "/images/projects/selo/pos.png",
+        alt: "Selo POS checkout with barcode search, stock badges, order cart, MMK totals, and Cash or QR payment",
+        caption: "POS checkout with bordered product cards, 1-click single-unit add, global barcode scanning, quick-cash buttons, and Cash/QR payment.",
       },
       {
         src: "/images/projects/selo/ss2.png",
-        alt: "Selo owner dashboard with sales totals, refunds, recent sales, and stock alerts",
-        caption: "The owner dashboard connects daily sales and refunds with recent transactions and stock needing attention.",
+        alt: "Selo owner dashboard with today's sales, orders, refunds, net revenue, recent sales, and stock alerts",
+        caption: "Owner dashboard with quick actions, daily sales and refund totals, recent orders, and low/out-of-stock alerts.",
       },
       {
         src: "/images/projects/selo/ss3.png",
-        alt: "Selo product details showing bottle and carton units, base quantities, and selling prices",
-        caption: "Product-specific units map bottles and cartons to a shared base-unit stock balance with separate selling prices.",
+        alt: "Selo sale receipt showing sold items, printer mode and paper size options, and returnable items",
+        caption: "Immutable sale receipt with universal printer settings supporting System Print (USB, LAN, Wi-Fi, A4) and direct Bluetooth BLE with ESC/POS auto-cut.",
       },
       {
         src: "/images/projects/selo/ss4.png",
-        alt: "Selo inventory table with base-unit balances and in-stock, low-stock, and out-of-stock states",
-        caption: "Inventory exposes base-unit balances, minimum levels, stock movements, and manual adjustment actions.",
+        alt: "Selo sales report with net revenue, sales collected, refunds, loyalty redeemed, and daily net revenue chart",
+        caption: "Sales report with quick date presets, net revenue summary, and a 7-day daily revenue bar chart.",
       },
       {
         src: "/images/projects/selo/ss5.png",
-        alt: "Selo returns history linking original sales to refunds and loyalty point adjustments",
-        caption: "Returns history ties refunds and restored or reversed loyalty points back to each original sale.",
+        alt: "Selo product report ranking top selling items by net quantity sold and net value in MMK",
+        caption: "Product report ranking best-selling items by net base-unit quantity with visual comparison bars.",
       },
       {
         src: "/images/projects/selo/ss6.png",
-        alt: "Selo payment report with Cash and QR collections, refunds, and net money in MMK",
-        caption: "Payment reporting separates Cash and manually confirmed QR collections from refunds for the selected date range.",
+        alt: "Selo product details showing base unit Piece, Pack conversion quantity, barcodes, and selling prices in MMK",
+        caption: "Product details mapping base units and pack conversions to separate selling prices and barcodes.",
       },
       {
         src: "/images/projects/selo/ss7.png",
-        alt: "Selo category management with root and child categories and active status",
-        caption: "Root and child categories keep the retail catalog organized with explicit activation controls.",
+        alt: "Selo returns history linking refunds and loyalty point adjustments back to original sales",
+        caption: "Returns history linking each refund and loyalty point adjustment back to the original sale.",
       },
     ],
     githubUrl: null,
@@ -80,7 +80,16 @@ export const projects: Project[] = [
         { title: "Identity & Roles", features: ["Username/password authentication", "Owner and Cashier permissions", "Role-based dashboard"] },
         { title: "Catalog & Units", features: ["Categories and shared units", "Product-specific selling and purchasing units", "Base-unit conversions"] },
         { title: "Purchasing & Inventory", features: ["Suppliers and direct purchase receiving", "Stock balances, movement history, and low-stock alerts", "Manual stock adjustments"] },
-        { title: "Checkout & Sales", features: ["Server-priced checkout in MMK", "Cash or manually confirmed QR payment", "Sale history, transaction details, and receipts"] },
+        {
+          title: "Checkout & Sales",
+          features: [
+            "Server-priced checkout in MMK",
+            "Cash or manually confirmed QR payment",
+            "Sale history, transaction details, and receipts",
+            "Global hardware barcode scanning and 1-click cash presets",
+            "Universal receipt printing (System Print + Web Bluetooth BLE with ESC/POS auto-cut & auto-print)",
+          ],
+        },
         { title: "Customers & Loyalty", features: ["Customer registration", "Loyalty earning and redemption", "Customer transaction history"] },
         { title: "Returns & Reports", features: ["Full and partial returns with refunds and loyalty adjustments", "Selective restocking", "Sales, product, payment, inventory, and cashier reports"] },
       ],
@@ -91,6 +100,7 @@ export const projects: Project[] = [
         "Base-unit stock converts purchasing and selling quantities into one consistent balance.",
         "Server-side calculations revalidate prices, quantities, payments, and points rather than trusting frontend totals.",
         "Historical snapshots preserve transaction details when catalog information changes.",
+        "Dual-mode receipt printing combines browser System Print (USB/LAN/A4 + Myanmar Unicode) with Web Bluetooth BLE and ESC/POS auto-cut for portable thermal printers.",
         "A focused scope: one store, two roles, manually confirmed QR payments, and layered modules.",
       ],
       highlightFirstScreenshot: true,
@@ -99,6 +109,7 @@ export const projects: Project[] = [
         "Handling database transactions, concurrency, and request retries.",
         "Implementing unit conversions and precise money and loyalty calculations.",
         "Integrating a React interface with role-based Express APIs.",
+        "Integrating real POS hardware (USB/LAN/BLE thermal printers and HID barcode scanners) with web checkout workflows.",
       ],
     },
   },
@@ -450,7 +461,7 @@ export const projects: Project[] = [
     highlights: [
       "Rich-text note management with categories, favorites, pinned notes, search, recycle bin, and version history.",
       "AI features including chat, summaries, writing assistance, smart organization, and title generation.",
-      "PWA and offline-oriented knowledge management experience.",
+      "Authentication with Google login, email verification, and password recovery.",
     ],
     screenshots: [
       {
@@ -500,11 +511,11 @@ export const projects: Project[] = [
       overview:
         "A personal knowledge workspace for creating, organizing, searching, recovering, and revisiting notes. AI assistance enhances these workflows without replacing the core product.",
       problem:
-        "As notes grow, it becomes harder to organize related information, find it again, recover mistakes, and continue working across devices or unreliable connections.",
+        "As notes grow, it becomes harder to organize related information, find it again, and recover mistakes cleanly.",
       solution:
-        "Notiva combines categories, rich-text editing, search and filtering, pinned and favorite notes, safe recovery, version history, and PWA support. AI adds summaries, writing help, organization suggestions, and contextual chat when the user chooses to use it.",
+        "Notiva combines categories, rich-text editing, search and filtering, pinned and favorite notes, safe recovery, and version history. AI adds summaries, writing help, organization suggestions, and contextual chat when the user chooses to use it.",
       systemArchitecture: [
-        "Next.js / PWA → Spring Boot REST API → PostgreSQL",
+        "Next.js → Spring Boot REST API → PostgreSQL",
         "Spring Boot → AI Provider / AI Service",
       ],
       featureGroups: [
@@ -542,13 +553,6 @@ export const projects: Project[] = [
           ],
         },
         {
-          title: "PWA / Offline",
-          features: [
-            "Progressive Web App support",
-            "Offline usage support",
-          ],
-        },
-        {
           title: "AI Assistance",
           features: [
             "Study and note AI chat",
@@ -566,11 +570,10 @@ export const projects: Project[] = [
         "PostgreSQL for users, categories, notes, versions, and related application data.",
         "Next.js for the knowledge workspace and rich editing UI.",
         "Soft-delete workflow for safe note recovery.",
-        "PWA support for offline-oriented usage.",
         "AI features kept separate from the core note-management workflow.",
       ],
       technologyRoles: [
-        { technology: "Next.js / PWA", responsibility: "Knowledge workspace and rich-text editing experience" },
+        { technology: "Next.js", responsibility: "Knowledge workspace and rich-text editing experience" },
         { technology: "Spring Boot", responsibility: "Authentication, note logic, persistence APIs, and AI orchestration" },
         { technology: "PostgreSQL", responsibility: "Users, notes, categories, versions, and related data" },
         { technology: "AI Integration", responsibility: "Optional assistance for supported note workflows" },
@@ -593,7 +596,6 @@ export const projects: Project[] = [
         "Building a clear rich-text editing experience.",
         "Implementing soft delete, recovery, and version management.",
         "Integrating AI into a normal user workflow without making it required.",
-        "Thinking through offline-oriented PWA behavior.",
       ],
       plannedFeatures: ["Notes to flashcards", "Sharing"],
     },
