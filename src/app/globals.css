@@ -21,8 +21,8 @@
   --motion-base: 240ms;
   --motion-slow: 650ms;
   --ease-out: cubic-bezier(0.2, 0.65, 0.3, 1);
-  --font-sans: var(--font-ibm-sans), Arial, Helvetica, sans-serif;
-  --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html[data-theme="light"] {
