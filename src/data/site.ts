@@ -2,7 +2,7 @@ import type { SiteContent } from "@/types/portfolio";
 
 export const site: SiteContent = {
   name: "Kyaw Kyaw Hsan",
-  role: "Full-Stack Developer",
+  role: "Junior Full-Stack Developer",
   education: {
     degree: "Final-Year Computer Science Student",
     institution: "University of Computer Studies, Pyay",
@@ -24,6 +24,10 @@ export const site: SiteContent = {
     {
       label: "GitHub",
       href: "https://github.com/Kyaw-Kyaw-Sann",
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/kyaw-kyaw-hsan/",
     },
     {
       label: "Telegram",

@@ -457,10 +457,10 @@ export const projects: Project[] = [
     tagline: "AI-Assisted Personal Knowledge Workspace",
     description:
       "AI-assisted personal knowledge workspace for creating, organizing, searching, and interacting with notes.",
-    stack: ["Spring Boot", "PostgreSQL", "Next.js", "AI Integration"],
+    stack: ["Spring Boot", "PostgreSQL", "pgvector", "Next.js"],
     highlights: [
       "Rich-text note management with categories, favorites, pinned notes, search, recycle bin, and version history.",
-      "AI features including chat, summaries, writing assistance, smart organization, and title generation.",
+      "Contextual AI note chat, summaries, writing assistance, and semantic search using vector embeddings with pgvector.",
       "Authentication with Google login, email verification, and password recovery.",
     ],
     screenshots: [
@@ -513,7 +513,7 @@ export const projects: Project[] = [
       problem:
         "As notes grow, it becomes harder to organize related information, find it again, and recover mistakes cleanly.",
       solution:
-        "Notiva combines categories, rich-text editing, search and filtering, pinned and favorite notes, safe recovery, and version history. AI adds summaries, writing help, organization suggestions, and contextual chat when the user chooses to use it.",
+        "Notiva combines categories, rich-text editing, search and filtering, pinned and favorite notes, safe recovery, and version history. Optional AI adds summaries, writing help, contextual note chat, and semantic search powered by PostgreSQL pgvector.",
       systemArchitecture: [
         "Next.js → Spring Boot REST API → PostgreSQL",
         "Spring Boot → AI Provider / AI Service",
@@ -575,7 +575,7 @@ export const projects: Project[] = [
       technologyRoles: [
         { technology: "Next.js", responsibility: "Knowledge workspace and rich-text editing experience" },
         { technology: "Spring Boot", responsibility: "Authentication, note logic, persistence APIs, and AI orchestration" },
-        { technology: "PostgreSQL", responsibility: "Users, notes, categories, versions, and related data" },
+        { technology: "PostgreSQL", responsibility: "Users, notes, categories, versions, and pgvector embeddings for semantic search" },
         { technology: "AI Integration", responsibility: "Optional assistance for supported note workflows" },
       ],
       workflow: {

@@ -22,6 +22,7 @@ const selectedProjects = resume.selectedProjectSlugs.flatMap((slug) => {
 
 const emailLink = site.socialLinks.find((link) => link.label === "Email");
 const githubLink = site.socialLinks.find((link) => link.label === "GitHub");
+const linkedinLink = site.socialLinks.find((link) => link.label === "LinkedIn");
 
 export default function ResumePage() {
   return (
@@ -187,6 +188,17 @@ export default function ResumePage() {
                       className="editorial-link"
                     >
                       GitHub
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  ) : null}
+                  {linkedinLink ? (
+                    <a
+                      href={linkedinLink.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="editorial-link"
+                    >
+                      LinkedIn
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
                   ) : null}

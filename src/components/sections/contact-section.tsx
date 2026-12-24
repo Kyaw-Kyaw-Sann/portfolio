@@ -8,6 +8,7 @@ import { site } from "@/data/site";
 
 export function ContactSection() {
   const githubLink = site.socialLinks.find((link) => link.label === "GitHub");
+  const linkedinLink = site.socialLinks.find((link) => link.label === "LinkedIn");
   const telegramLink = site.socialLinks.find((link) => link.label === "Telegram");
 
   return (
@@ -17,7 +18,7 @@ export function ContactSection() {
           <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
             <div>
               <p className="text-sm font-medium text-blue-100">
-                Open to Full-Stack Developer roles
+                Open to Junior Full-Stack Developer roles
               </p>
 
               <h2
@@ -27,7 +28,7 @@ export function ContactSection() {
                 Let&apos;s build something useful.
               </h2>
               <p className="mt-5 max-w-xl text-base leading-7 text-blue-100/85">
-                I am open to conversations about full-stack developer opportunities and practical software projects.
+                I am open to conversations about junior full-stack developer opportunities and practical software projects.
               </p>
               <p className="mt-4 inline-flex items-center gap-2 text-xs text-blue-100/80 sm:text-sm">
                 <MapPin size={15} className="shrink-0" aria-hidden="true" />
@@ -63,6 +64,17 @@ export function ContactSection() {
                       className="contact-link"
                     >
                       GitHub
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  ) : null}
+                  {linkedinLink ? (
+                    <a
+                      href={linkedinLink.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="contact-link"
+                    >
+                      LinkedIn
                       <ArrowUpRight size={15} aria-hidden="true" />
                     </a>
                   ) : null}

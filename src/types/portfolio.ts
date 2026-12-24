@@ -1,5 +1,5 @@
 export type SocialLink = {
-  label: "GitHub" | "Email" | "Telegram";
+  label: "GitHub" | "LinkedIn" | "Telegram" | "Email";
   href: string;
 };
 

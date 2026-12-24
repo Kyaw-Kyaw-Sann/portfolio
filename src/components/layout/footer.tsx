@@ -7,6 +7,7 @@ import { PageContainer } from "./page-container";
 export function Footer() {
   const year = new Date().getFullYear();
   const githubLink = site.socialLinks.find((l) => l.label === "GitHub");
+  const linkedinLink = site.socialLinks.find((l) => l.label === "LinkedIn");
   const telegramLink = site.socialLinks.find((l) => l.label === "Telegram");
   const emailLink = site.socialLinks.find((l) => l.label === "Email");
 
@@ -38,6 +39,17 @@ export function Footer() {
               rel="noreferrer"
             >
               GitHub
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          )}
+          {linkedinLink && (
+            <a
+              href={linkedinLink.href}
+              className="inline-flex items-center gap-1 text-muted transition-colors hover:text-foreground"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
               <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           )}
